@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Advance Foundation</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <!-- Header -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-4">
+            <a href="{{ url_for('index') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+                ← Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-blue-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl lg:text-5xl font-bold mb-4 text-white">Advance Foundation Blog</h1>
+            <p class="text-xl text-blue-100 mb-6">Stay updated with our latest news, events, and alumni stories</p>
+        </div>
+    </section>
+
+    <div class="container mx-auto px-4 py-16">
+        <!-- News & Events Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-12 text-black-900">Latest News & Events</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow cursor-pointer" onclick="openNewsModal(0)">
+                    <div class="relative">
+                        <img src="/educational-institution-with-library.png" alt="Annual Science Fair 2024" class="w-full h-48 object-cover rounded-t-lg">
+                        <span class="absolute top-4 left-4 bg-blue-600 text-white px-2 py-1 rounded text-sm">Event</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Annual Science Fair 2024</h3>
+                        <div class="flex items-center gap-4 text-sm text-black-500 mb-4">
+                            <div class="flex items-center gap-1">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                March 15, 2024
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                Dr. Rajesh Sharma
+                            </div>
+                        </div>
+                        <p class="text-black-600 mb-4">Students showcase innovative science projects and experiments in our annual science fair competition.</p>
+                        <button class="border border-gray-300 text-black-700 hover:bg-gray-50 py-1 px-3 rounded text-sm">Read More</button>
+                    </div>
+                </div>
+
+                <!-- More news cards would follow similar pattern -->
+                <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow cursor-pointer" onclick="openNewsModal(1)">
+                    <div class="relative">
+                        <img src="/modern-school-building-with-children-playing.png" alt="New Computer Lab Inauguration" class="w-full h-48 object-cover rounded-t-lg">
+                        <span class="absolute top-4 left-4 bg-blue-600 text-white px-2 py-1 rounded text-sm">News</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">New Computer Lab Inauguration</h3>
+                        <div class="flex items-center gap-4 text-sm text-black-500 mb-4">
+                            <div class="flex items-center gap-1">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                February 28, 2024
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                Principal Office
+                            </div>
+                        </div>
+                        <p class="text-black-600 mb-4">State-of-the-art computer laboratory with latest technology opened for students.</p>
+                        <button class="border border-gray-300 text-black-700 hover:bg-gray-50 py-1 px-3 rounded text-sm">Read More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-12 text-black-900">Photo Gallery</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow cursor-pointer" onclick="openImageModal(0)">
+                    <div class="relative">
+                        <img src="/modern-school-students.png" alt="Students in Modern Classroom" class="w-full h-48 object-cover rounded-t-lg">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">Students in Modern Classroom</h3>
+                        <p class="text-black-600 text-sm">Our students engaged in interactive learning sessions with state-of-the-art technology and modern teaching methods.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow cursor-pointer" onclick="openImageModal(1)">
+                    <div class="relative">
+                        <img src="/college-campus-with-green-spaces.png" alt="Beautiful Campus Grounds" class="w-full h-48 object-cover rounded-t-lg">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">Beautiful Campus Grounds</h3>
+                        <p class="text-black-600 text-sm">Lush green campus providing a peaceful and conducive environment for learning and personal growth.</p>
+                    </div>
+                </div>
+
+                <!-- More gallery items would follow similar pattern -->
+            </div>
+        </section>
+    </div>
+
+    <!-- News Modal -->
+    <div id="newsModal" class="fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <img id="newsModalImage" src="/placeholder.svg" alt="" class="w-full h-64 object-cover rounded-t-lg">
+                <button onclick="closeNewsModal()" class="absolute top-4 right-4 bg-white rounded-full p-2 hover:bg-gray-100">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <span id="newsModalCategory" class="absolute top-4 left-4 bg-blue-600 text-white px-2 py-1 rounded text-sm"></span>
+            </div>
+            <div class="p-6">
+                <h2 id="newsModalTitle" class="text-2xl font-bold mb-4"></h2>
+                <div class="flex items-center gap-4 text-sm text-black-500 mb-4">
+                    <div class="flex items-center gap-1">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span id="newsModalDate"></span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        <span id="newsModalAuthor"></span>
+                    </div>
+                </div>
+                <p id="newsModalContent" class="text-black-700 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <img id="imageModalImage" src="/placeholder.svg" alt="" class="w-full h-96 object-cover rounded-t-lg">
+                <button onclick="closeImageModal()" class="absolute top-4 right-4 bg-white rounded-full p-2 hover:bg-gray-100">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6">
+                <h2 id="imageModalTitle" class="text-2xl font-bold mb-4"></h2>
+                <p id="imageModalDescription" class="text-black-700 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!--    Footer-->
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                © 2024 Atriya Creations Pvt. Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const newsData = [
+            {
+                title: "Annual Science Fair 2024",
+                date: "March 15, 2024",
+                category: "Event",
+                image: "/educational-institution-with-library.png",
+                author: "Dr. Rajesh Sharma",
+                fullContent: "Our Annual Science Fair 2024 was a tremendous success with over 200 students participating from all streams. The event featured innovative projects ranging from renewable energy solutions to biotechnology applications. Winners received scholarships and mentorship opportunities with leading scientists in Nepal."
+            },
+            {
+                title: "New Computer Lab Inauguration",
+                date: "February 28, 2024",
+                category: "News",
+                image: "/modern-school-building-with-children-playing.png",
+                author: "Principal Office",
+                fullContent: "We are proud to announce the inauguration of our new computer laboratory equipped with 50 high-performance computers, interactive smart boards, and high-speed internet connectivity. This facility will enhance our students' digital literacy and prepare them for the technology-driven future."
+            }
+        ];
+
+        const galleryData = [
+            {
+                image: "/modern-school-students.png",
+                title: "Students in Modern Classroom",
+                description: "Our students engaged in interactive learning sessions with state-of-the-art technology and modern teaching methods."
+            },
+            {
+                image: "/college-campus-with-green-spaces.png",
+                title: "Beautiful Campus Grounds",
+                description: "Lush green campus providing a peaceful and conducive environment for learning and personal growth."
+            }
+        ];
+
+        function openNewsModal(index) {
+            const news = newsData[index];
+            document.getElementById('newsModalImage').src = news.image;
+            document.getElementById('newsModalCategory').textContent = news.category;
+            document.getElementById('newsModalTitle').textContent = news.title;
+            document.getElementById('newsModalDate').textContent = news.date;
+            document.getElementById('newsModalAuthor').textContent = news.author;
+            document.getElementById('newsModalContent').textContent = news.fullContent;
+            document.getElementById('newsModal').classList.remove('hidden');
+        }
+
+        function closeNewsModal() {
+            document.getElementById('newsModal').classList.add('hidden');
+        }
+
+        function openImageModal(index) {
+            const image = galleryData[index];
+            document.getElementById('imageModalImage').src = image.image;
+            document.getElementById('imageModalTitle').textContent = image.title;
+            document.getElementById('imageModalDescription').textContent = image.description;
+            document.getElementById('imageModal').classList.remove('hidden');
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

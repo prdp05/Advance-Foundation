@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Republica College - Bachelor of Business Studies (BBS)</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/republica college.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fed7aa 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .header-content {
+            padding: 1rem 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: #d97706;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #b45309;
+        }
+
+        .back-link svg {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #ea580c 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero-logo {
+            width: 4rem;
+            height: 4rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            padding: 0.5rem;
+        }
+
+        .hero-logo img {
+            width: 3rem;
+            height: 3rem;
+            object-fit: contain;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #fde68a;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            display: inline-block;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 4rem 0;
+        }
+
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        .about-text p {
+            font-size: 1.125rem;
+            color: black;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1rem;
+            background: #fffbeb;
+            border-radius: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d97706;
+        }
+
+        .stat-label {
+            color: #000000;
+        }
+
+        .about-image img {
+            width: 150%;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Cards Grid */
+        .cards-container {
+            margin-bottom: 4rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .expandable-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .expandable-card:hover {
+            background: #fffbeb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .expandable-card.expanded {
+            border: 2px solid #fde68a;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transform: scale(1.02);
+            grid-column: 1 / -1;
+            z-index: 10;
+            position: relative;
+        }
+
+        .expanded-section p, ul{
+            color: black;
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0;
+        }
+
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            background: #fde68a;
+            color: #d97706;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .card-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .chevron {
+            margin-left: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .chevron.rotated {
+            transform: rotate(180deg);
+        }
+
+        .chevron svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .card-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .card-description {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .expanded-content {
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .expanded-content.show {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .expanded-inner {
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+
+        .expanded-section h4 {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .expanded-section p {
+            font-size: 0.75rem;
+            color: black;
+            line-height: 1.6;
+        }
+
+        .expanded-section ul {
+            list-style: none;
+            font-size: 0.75rem;
+            color: black;
+        }
+
+        .expanded-section li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.25rem;
+        }
+
+        .expanded-section li::before {
+            content: '';
+            width: 0.25rem;
+            height: 0.25rem;
+            background: #fde68a;
+            border-radius: 50%;
+            margin-top: 0.5rem;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Program Details */
+        .program-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .program-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .program-section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .program-list {
+            list-style: none;
+            color: black;
+        }
+
+        .program-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .subjects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .subject-badge {
+            background: #f3f4f6;
+            color: #000000;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: #fffbeb;
+            border-radius: 0.5rem;
+            padding: 2rem;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-icon {
+            width: 2rem;
+            height: 2rem;
+            color: #d97706;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-value {
+            color: black;
+        }
+
+        .apply-button {
+            background: #d97706;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .apply-button:hover {
+            background: #b45309;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .expandable-card.expanded {
+                grid-column: 1;
+            }
+
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+         /*tables design and content*/
+
+        .bbs-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 0.9rem;
+          border: 1px solid black;
+        }
+
+        .bbs-table th,
+        .bbs-table td {
+          padding: 1rem;
+          border-right: 1px solid black;
+          border-bottom: 1px solid black;
+          color: black;
+        }
+
+        .bbs-table th {
+          text-align: left;
+          background-color: #f2f2f2;
+        }
+
+        .bbs-table td {
+          border-left: 1px solid black;
+        }
+        .tablename {
+        text-align : center;
+        padding-bottom : 10px;
+        }
+
+        .anchor-text {
+            text-decoration: none;
+            color: inherit;
+
+        .footer-other {
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="{{ url_for('index') }}" class="back-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-logo">
+                <img src="{{ url_for('static', filename='images/republica college.png') }}" alt="Republica College logo" class="institution-icon">
+            </div>
+            <h1>Republica College</h1>
+            <p>Bachelor of Business Studies (BBS) - TU Affiliation</p>
+            <span class="badge">Established 2010</span>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <!-- About Section -->
+            <div class="about-section">
+                <div class="about-text">
+                    <h2>About Our College</h2>
+                    <p>Republica College has been providing higher education excellence since 2010 with our Bachelor of Business Studies program affiliated with Tribhuvan University. We are dedicated to shaping future business leaders and entrepreneurs through comprehensive business education.</p>
+                    <p>Our BBS program combines theoretical knowledge with practical application, preparing students for the dynamic business world. With industry exposure, research projects, and placement support, we ensure our graduates are ready to make meaningful contributions to the business sector.</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">13+</div>
+                            <div class="stat-label">Years of Excellence</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="{{ url_for('static', filename='images/republica.jpg') }}" alt="Republica College Campus">
+                </div>
+            </div>
+
+            <!-- Program Features -->
+            <div class="cards-container">
+                <div class="cards-grid" id="cardsGrid">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- BBS Program Details -->
+
+            <div class="program-card">
+                <h2 class="program-title">Bachelor of Business Studies (BBS) Program</h2>
+                <div class="program-grid">
+                    <div class="program-section">
+                        <h3>Program Overview</h3>
+                        <ul class="program-list">
+                            <li>• 4-year undergraduate program</li>
+                            <li>• Affiliated with Tribhuvan University</li>
+                            <li>• Comprehensive business curriculum</li>
+                            <li>• Practical learning approach</li>
+                            <li>• Industry-relevant skills development</li>
+                        </ul>
+                    </div>
+                    <div class="program-section">
+                        <h3>Core Subjects</h3>
+                        <div class="subjects-grid">
+                            <span class="subject-badge">Business Communication</span>
+                            <span class="subject-badge">Accounting</span>
+                            <span class="subject-badge">Economics</span>
+                            <span class="subject-badge">Management</span>
+                            <span class="subject-badge">Marketing</span>
+                            <span class="subject-badge">Finance</span>
+                            <span class="subject-badge">Statistics</span>
+                            <span class="subject-badge">Business Law</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BBS Program Details Table -->
+
+            <div class="program-card">
+              <div class="table-container">
+                <h2 class = "tablename">Bachelor of Business Studies (BBS)</h2>
+                <table class="bbs-table">
+                  <thead>
+                    <tr>
+                        <th><h3>1st Year</h3></th>
+                        <th><h3>2nd Year</h3></th>
+                        <th><h3>3rd Year</h3></th>
+                        <th><h3>4th Year</h3></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Accounting for Finance Analysis and Planning</td>
+                      <td>Cost and Management Accounting</td>
+                      <td>Accounting for Business Taxation & Auditing</td>
+                      <td>Commercial Bank Management</td>
+                    </tr>
+                    <tr>
+                      <td>Principles of Management</td>
+                      <td>Fundamentals of Human Resource Management</td>
+                      <td>Business Law</td>
+                      <td>Fundamental of Investment Entrepreneurship & Enterprises Development</td>
+                    </tr>
+                    <tr>
+                      <td>Business Statistics</td>
+                      <td>Business Communication</td>
+                      <td>Fundamentals of Financial Management</td>
+                      <td>Corporate Finance</td>
+                    </tr>
+                    <tr>
+                      <td>Business English</td>
+                      <td>Fundamentals of Marketing</td>
+                      <td>Organizational Behavior</td>
+                      <td>Business Research Method</td>
+                    </tr>
+                    <tr>
+                      <td>Micro Economics</td>
+                      <td>Micro Economics</td>
+                      <td>Business Environment & Strategy</td>
+                      <td>Final Project</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+
+
+            <!-- Contact Information -->
+            <div class="contact-card">
+                <h2 class="contact-title">Contact Information</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <h3 class="contact-label">Address</h3>
+                        <p class="contact-value">Kumaripati, Lalitpur, Nepal</p>
+                    </div>
+                    <div class="contact-item">
+                        <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        <h3 class="contact-label">Phone</h3>
+                        <p class="contact-value">01-5550878</p>
+                    </div>
+                    <div class="contact-item">
+                        <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <h3 class="contact-label">Email</h3>
+                        <p class="contact-value">info@advancefoundation.edu.np</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('apply_now') }}" class="anchor-text"><button class="apply-button">Apply for Admission</button></a>
+            </div>
+        </div>
+    </section>
+
+    <!--    Footer-->
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                © 2024 Atriya Creations Pvt. Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Card data
+        const features = [
+            {
+                title: "TU Affiliation",
+                description: "Recognized degree from Tribhuvan University",
+                icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 003.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>`,
+                expandedContent: {
+                    details: "Our Bachelor of Business Studies program is officially affiliated with Tribhuvan University, Nepal's oldest and most prestigious university. This affiliation ensures that our curriculum meets national standards and our degrees are recognized nationwide.",
+                    features: [
+                        "Nationally recognized degree",
+                        "Standardized curriculum",
+                        "University examination system",
+                        "Transfer credit opportunities"
+                    ],
+                    benefits: "Graduates receive a prestigious TU degree that opens doors to higher education opportunities and career advancement across Nepal and internationally."
+                }
+            },
+            {
+                title: "Industry Exposure",
+                description: "Real-world business experience and internships",
+                icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>`,
+                expandedContent: {
+                    details: "We bridge the gap between academic theory and practical application through extensive industry partnerships. Students gain hands-on experience in real business environments through internships and industry projects.",
+                    features: [
+                        "Corporate internship programs",
+                        "Industry guest lectures",
+                        "Business case study competitions",
+                        "Company visit programs"
+                    ],
+                    benefits: "Students develop practical skills, build professional networks, understand market dynamics, and increase employability upon graduation."
+                }
+            },
+            {
+                title: "Research Projects",
+                description: "Hands-on research in business and management",
+                icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>`,
+                expandedContent: {
+                    details: "Research is integral to our BBS program, encouraging students to investigate contemporary business challenges and develop innovative solutions. Our faculty guides students through comprehensive research methodologies.",
+                    features: [
+                        "Individual research projects",
+                        "Group research initiatives",
+                        "Publication opportunities",
+                        "Research presentation conferences"
+                    ],
+                    benefits: "Develops analytical thinking, enhances problem-solving abilities, builds academic writing skills, and prepares students for advanced studies."
+                }
+            },
+            {
+                title: "Placement Support",
+                description: "Career guidance and job placement assistance",
+                icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>`,
+                expandedContent: {
+                    details: "Our dedicated placement cell works tirelessly to connect graduates with leading employers. We provide comprehensive career support from resume building to interview preparation and job matching.",
+                    features: [
+                        "Resume writing workshops",
+                        "Mock interview sessions",
+                        "Job fair participation",
+                        "Alumni networking events"
+                    ],
+                    benefits: "High placement rates, competitive salary packages, career advancement opportunities, and strong alumni network support for professional growth."
+                }
+            }
+        ];
+
+        let expandedCard = null;
+
+        function renderCards() {
+            const cardsGrid = document.getElementById('cardsGrid');
+            const orderedFeatures = expandedCard !== null
+                ? [features[expandedCard], ...features.filter((_, index) => index !== expandedCard)]
+                : features;
+
+            cardsGrid.innerHTML = orderedFeatures.map((feature, displayIndex) => {
+                const originalIndex = features.findIndex(f => f.title === feature.title);
+                const isExpanded = expandedCard === originalIndex;
+
+                return `
+                    <div class="expandable-card ${isExpanded ? 'expanded' : ''}" onclick="toggleCard(${originalIndex})">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                ${feature.icon}
+                            </div>
+                            <div class="card-title-row">
+                                <h3 class="card-title">${feature.title}</h3>
+                                <div class="chevron ${isExpanded ? 'rotated' : ''}">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">${feature.description}</p>
+                            <div class="expanded-content ${isExpanded ? 'show' : ''}">
+                                <div class="expanded-inner">
+                                    <div class="expanded-section">
+                                        <h4>Details</h4>
+                                        <p>${feature.expandedContent.details}</p>
+                                    </div>
+                                    <div class="expanded-section">
+                                        <h4>Key Features</h4>
+                                        <ul>
+                                            ${feature.expandedContent.features.map(item => `<li>${item}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div class="expanded-section">
+                                        <h4>Benefits</h4>
+                                        <p>${feature.expandedContent.benefits}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleCard(index) {
+            expandedCard = expandedCard === index ? null : index;
+            renderCards();
+        }
+
+        // Initial render
+        renderCards();
+    </script>
+</body>
+</html>

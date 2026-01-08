@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advance Foundation - Excellence in Education</title>
+    <meta name="description" content="Educational organization in Lalitpur, Nepal with three institutions: Danphe English School, Advance Academy, and Republica College.">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<!--     Header-->
+    <header class="header">
+        <div class="container">
+<!--             Main navigation-->
+            <div class="nav-bar">
+                <a href="{{ url_for('index') }}"><div class="logo-section">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Advance Foundation Logo" class="logo">
+                </div></a>
+
+                <nav class="nav-menu">
+                    <a href="{{ url_for('danphe_english_school') }}" class="nav-link">Early School</a>
+                    <a href="{{ url_for('advance_academy')}}" class="nav-link">+ 2 Programs</a>
+                    <a href="{{ url_for('republica_college') }}" class="nav-link">Bachelor</a>
+                    <a href="{{ url_for('about') }}" class="nav-link">About Us</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="{{ url_for('blog_page') }}" class="nav-link">Blogs</a>
+                </nav>
+
+                <a href="#" class="anchor-text"><div class="nav-actions">
+                    <button class="btn btn-outline-nav">Apply for Scholarship</button>
+                    <button class="btn btn-ghost mobile-menu-btn">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                </div></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+<!--         Institutions Section-->
+        <section id="institutions" class="institutions-section">
+<!--            Image slider of the institution-->
+            <div class="background-slider">
+                <div class="slide active">
+                    <img src="{{ url_for('static', filename='images/advanceacademystudent.jpg') }}" alt="Modern school students">
+                </div>
+                <div class="slide">
+                    <img src="{{ url_for('static', filename='images/teacherprogram.jpg') }}" alt="College campus with green spaces">
+                </div>
+                <div class="slide">
+                    <img src="{{ url_for('static', filename='images/student.jpeg') }}" alt="Educational institution with library">
+                </div>
+                <div class="overlay"></div>
+            </div>
+
+            <div class="container">
+<!--                Institution Introduction-->
+                <div class="section-header-top">
+                    <h2>Three Pillars of Educational Excellence</h2>
+                    <p>From early childhood to higher education, our institutions provide a seamless educational journey with quality learning at every step.</p>
+                </div>
+
+<!--                Three Institutions of Advance academy (Cards)-->
+                <div class="institutions-grid">
+                    <a href="{{ url_for('danphe_english_school') }}" class="anchor-text" ><div class="institution-card">
+                        <div class="card-header">
+                            <div class="icon-container blue">
+                                <img src="{{ url_for('static', filename='images/danpheschoollogo.png') }}" alt="Danphe English School logo" class="institution-icon">
+                            </div>
+                            <div class="card-title">
+                                <h3>Danphe English School</h3>
+                                <span class="badge">Play Group to Grade 10</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p>Nurturing young minds with a perfect blend of modern education and traditional values. Our comprehensive curriculum focuses on holistic development of children.</p>
+                            <div class="stats">
+                                <div class="stat">
+                                    <div class="stat-value">800+</div>
+                                    <div class="stat-label">Students</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">Est. 1999</div>
+                                    <div class="stat-label">Founded</div>
+                                </div>
+                            </div>
+                            <div class="features">
+                                <h4>Key Features:</h4>
+                                <div class="feature-tags">
+                                    <span class="tag">Play-based Learning</span>
+                                    <span class="tag">Creative Arts</span>
+                                    <span class="tag">Sports & Activities</span>
+                                    <span class="tag">Character Building</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-full">
+                                Learn More
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12,5 19,12 12,19"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div></a>
+
+                    <a href="{{ url_for('advance_academy')}}" class="anchor-text" ><div class="institution-card">
+                        <div class="card-header">
+                            <div class="icon-container green">
+                                <img src="{{ url_for('static', filename='images/favicon.png') }}" alt="Advance Academy logo" class="institution-icon">
+                            </div>
+                            <div class="card-title">
+                                <h3>Advance Academy</h3>
+                                <span class="badge">+2 Programs</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p>Preparing students for higher education with specialized programs in Science, Management, and Humanities. Excellence in academics with practical learning approach.</p>
+                            <div class="stats">
+                                <div class="stat">
+                                    <div class="stat-value">1200+</div>
+                                    <div class="stat-label">Students</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">Est. 2005</div>
+                                    <div class="stat-label">Founded</div>
+                                </div>
+                            </div>
+                            <div class="features">
+                                <h4>Key Features:</h4>
+                                <div class="feature-tags">
+                                    <span class="tag">Science Stream</span>
+                                    <span class="tag">Management Stream</span>
+                                    <span class="tag">Humanities Stream</span>
+                                    <span class="tag">Career Counseling</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-full">
+                                Learn More
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12,5 19,12 12,19"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div></a>
+
+                    <a href="{{ url_for('republica_college')}}" class="anchor-text" ><div class="institution-card">
+                        <div class="card-header">
+                            <div class="icon-container amber">
+                                    <img src="{{ url_for('static', filename='images/republica college.png') }}" alt="republica College logo" class="institution-icon">
+                            </div>
+                            <div class="card-title">
+                                <h3>Republica College</h3>
+                                <span class="badge">BBS (TU Affiliation)</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p>Higher education excellence with Bachelor of Business Studies program affiliated with Tribhuvan University. Shaping future business leaders and entrepreneurs.</p>
+                            <div class="stats">
+                                <div class="stat">
+                                    <div class="stat-value">500+</div>
+                                    <div class="stat-label">Students</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">Est. 2010</div>
+                                    <div class="stat-label">Founded</div>
+                                </div>
+                            </div>
+                            <div class="features">
+                                <h4>Key Features:</h4>
+                                <div class="feature-tags">
+                                    <span class="tag">TU Affiliation</span>
+                                    <span class="tag">Industry Exposure</span>
+                                    <span class="tag">Research Projects</span>
+                                    <span class="tag">Placement Support</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-full">
+                                Learn More
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12,5 19,12 12,19"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div></a>
+                </div>
+            </div>
+        </section>
+
+<!--Hero section was here (i.e. About us page)-->
+<!--you belong to advance acadmy-->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header-advance">
+                    <span class="badge-head-advance badge-head-left marginlower">You Belong to </span>
+                    <span class="advance-text badge-head-right">Advance Academy</span>
+                    <p class="section-text">Don't let distance deprive you from quality education.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="image-cards-section">
+          <div class="container">
+            <div class="row image-cards-grid">
+              <div class="col-12 col-md-6 mb-4">
+                <div class="image-cards-item">
+                  <div class="image-cards-item__figure">
+                    <img src="{{ url_for('static', filename='images/teacherprogram.jpg') }}" alt="Card 1" class="image-cards-item__image">
+                  </div>
+                  <h3 class="image-cards-item__title">Scholarships Opportunities</h3>
+                  <div class="image-cards-item__content">
+                    <p class="image-cards-item__label">Scholarships</p>
+                    <p class="image-cards-item__description">Enjoy the vibrant Wildcat way of life! From Good Education and ECA to intramural sports, you'll never run out of activities at Advance Academy.</p>
+                    <a href="#" class="image-cards-item__link">Learn more</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 mb-4">
+                <div class="image-cards-item">
+                  <div class="image-cards-item__figure">
+                    <img src="{{ url_for('static', filename='images/student.jpeg') }}" alt="Card 2" class="image-cards-item__image">
+                  </div>
+                  <h3 class="image-cards-item__title">Sports and ECA</h3>
+                  <div class="image-cards-item__content">
+                    <p class="image-cards-item__label">Infrastructure</p>
+                    <p class="image-cards-item__description">Begin building the future you've been dreaming about. It's easy to apply to Advance Academy and we're here for you every step of the way.</p>
+                    <a href="#" class="image-cards-item__link">Start Your Application Today</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 mb-4">
+                  <div class="image-cards-item">
+                      <div class="image-cards-item__figure">
+                        <img src="{{ url_for('static', filename='images/hostel.jpg') }}" alt="Card 3" class="image-cards-item__image">
+                      </div>
+                      <h3 class="image-cards-item__title">Hostel</h3>
+                      <div class="image-cards-item__content">
+                        <p class="image-cards-item__label">Hostel Facilities</p>
+                        <p class="image-cards-item__description">Our hostels are packed with good food and good environment at affordable cost.</p>
+                        <a href="#" class="image-cards-item__link">Learn More</a>
+                      </div>
+                    </div>
+              </div>
+              <div class="col-12 col-md-6 mb-4">
+                <div class="image-cards-item">
+                  <div class="image-cards-item__figure">
+                    <img src="{{ url_for('static', filename='images/library.png') }}" alt="Card 4" class="image-cards-item__image">
+                  </div>
+                  <h3 class="image-cards-item__title">Library</h3>
+                  <div class="image-cards-item__content">
+                    <p class="image-cards-item__label">Library</p>
+                    <p class="image-cards-item__description">The Advance Academy library contains a vast quantity of books and articles that can boost the knowlwdge of student.</p>
+                    <a href="#" class="image-cards-item__link">Visit Library</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+<!--         Contact Section-->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge-head animate-from-left">Connect With Us</span>
+                    <h2 class="section-text animate-from-bottom">Get in Touch with Us</h2>
+                    <p class="section-text animate-from-bottom">Have questions about our institutions or admission process? We're here to help you every step of the way.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <h3>Contact Information</h3>
+                            <div class="contact-details">
+                                <div class="contact-detail">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <div>
+                                        <div class="detail-title">Address</div>
+                                        <div class="detail-text">
+                                            Lalitpur Metropolitan City<br>
+                                            Ward No. 15, Lalitpur<br>
+                                            Bagmati Province, Nepal
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="contact-detail">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                    <div>
+                                        <div class="detail-title">Phone</div>
+                                        <div class="detail-text">
+                                            +977-1-5450878
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="contact-detail">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                        <polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                    <div>
+                                        <div class="detail-title">Email</div>
+                                        <div class="detail-text">
+                                            info@advancefoundation.edu.np
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="contact-detail">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                    <div>
+                                        <div class="detail-title">Office Hours</div>
+                                        <div class="detail-text">
+                                            Sunday - Friday: 9:00 AM - 5:00 PM<br>
+                                            Saturday: 9:00 AM - 1:00 PM
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="institution-contacts">
+                            <h4>Institution-Specific Contacts</h4>
+                            <div class="institution-contact">
+                                <div class="institution-name">Danphe English School</div>
+                                <div class="institution-email">danpheschool@gmail.com</div>
+                            </div>
+                            <div class="institution-contact">
+                                <div class="institution-name">Advance Academy</div>
+                                <div class="institution-email">info@advancefoundation.edu.np</div>
+                            </div>
+                            <div class="institution-contact">
+                                <div class="institution-name">Republica College</div>
+                                <div class="institution-email">info@advancefoundation.edu.np</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <div class="form-card">
+                            <h3>Send us a Message</h3>
+                            <form class="form" id="contactForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Full Name *</label>
+                                        <input type="text" name="fullName" placeholder="Enter your full name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Address *</label>
+                                        <input type="email" name="email" placeholder="Enter your email" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="tel" name="phone" placeholder="Enter your phone number">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Institution of Interest</label>
+                                        <select name="institution">
+                                            <option value="">Select an institution</option>
+                                            <option value="danphe">Danphe English School</option>
+                                            <option value="academy">Advance Academy</option>
+                                            <option value="college">Republica College</option>
+                                            <option value="general">General Inquiry</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Subject *</label>
+                                    <input type="text" name="subject" placeholder="Enter the subject of your inquiry" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Message *</label>
+                                    <textarea name="message" placeholder="Please describe your inquiry in detail..." required></textarea>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="newsletter" name="newsletter">
+                                    <label for="newsletter">I would like to receive updates about admissions and events</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!--     Footer-->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Advance Foundation Logo" class="logo">
+                    </div>
+                    <p>Empowering minds and building futures through quality education from early childhood to higher education in Lalitpur, Nepal.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/advanceandrepublicacollege" class="social-link" target="blank">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/" class="social-link" target="_blank">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+                        <a href="https://x.com/" class="social-link" target="_blank">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Institutions</h4>
+                    <div class="institution-list">
+                        <div class="institution-item">
+                            <div class="institution-name">Danphe English School</div>
+                            <div class="institution-level">Play Group to Grade 10</div>
+                        </div>
+                        <div class="institution-item">
+                            <div class="institution-name">Advance Academy</div>
+                            <div class="institution-level">+2 Programs (Science, Management, Humanities)</div>
+                        </div>
+                        <div class="institution-item">
+                            <div class="institution-name">Republica College</div>
+                            <div class="institution-level">BBS (TU Affiliation)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#about">About Us</a>
+                        <a href="#admissions">Admissions</a>
+                        <a href="#">Academic Calendar</a>
+                        <a href="{{ url_for('advance_academy') }}">Faculty</a>
+                        <a href="{{ url_for('about') }}">Student Life</a>
+<!--                        <a href="#">Alumni</a>-->
+                        <a href="{{ url_for('blog_page') }}">News & Events</a>
+<!--                        <a href="#">Careers</a>-->
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <div>
+                                Lalitpur Metropolitan City<br>
+                                Ward No. 15, Lalitpur<br>
+                                Bagmati Province, Nepal
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <span>+977-1-5450878</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <span>info@advancefoundation.edu.np</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © 2024 Atriya Creations Pvt. Ltd. All rights reserved.
+                </div>
+<!--                <div class="footer-legal">-->
+<!--                    <a href="#">Privacy Policy</a>-->
+<!--                    <a href="#">Terms of Service</a>-->
+<!--                    <a href="#">Cookie Policy</a>-->
+<!--                </div>-->
+            </div>
+        </div>
+    </footer>
+
+    <div class="card-container">
+      <div class="card">
+        <!-- Content of the card goes here -->
+          <img src="{{ url_for('static', filename='images/favicon.png') }}" class="displayover"></img>
+        <button class="close-btn">X</button>
+      </div>
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

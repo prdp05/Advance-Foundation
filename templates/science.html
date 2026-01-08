@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Stream - Advance Academy</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .slider-track {
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .anchor-text {
+            text-decoration: none;
+            color: inherit;
+        }
+
+    .image-container {
+      position: relative;
+    }
+
+    .image-container .hover-text {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .image-container:hover .hover-text {
+      opacity: 1;
+    }
+
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-red-50 via-blue-50 to-green-50">
+    <!-- Header -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-4">
+            <a href="{{ url_for('advance_academy')}}" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors anchor-text">
+                <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Advance Academy
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-green-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="w-16 h-16 bg-white/20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 14 6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl lg:text-5xl font-bold mb-4">Science Stream</h1>
+            <p class="text-xl text-blue-100 mb-6">Physics, Chemistry, Biology & Mathematics</p>
+            <span class="bg-white/20 text-white border-white/30 px-3 py-1 rounded-full">+2 NEB Curriculum</span>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-black-900">About Science Stream</h2>
+                    <p class="text-lg text-black-600 mb-6 leading-relaxed">
+                        Our Science Stream program is designed for students aspiring to pursue careers in medicine, engineering,
+                        research, and other science-related fields. With a comprehensive curriculum covering Physics, Chemistry,
+                        Biology, and Mathematics, we prepare students for competitive entrance exams and higher education.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 bg-blue-50 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600">95%</div>
+                            <div class="text-black-600">Pass Rate</div>
+                        </div>
+                        <div class="text-center p-4 bg-blue-50 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600">200+</div>
+                            <div class="text-black-600">Students Enrolled</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="image-slider">
+                        <div class="slider-container overflow-hidden rounded-lg shadow-lg">
+                            <div class="slider-track flex transition-transform duration-500 ease-in-out" id="science-slider">
+                                <img src="{{ url_for('static', filename='images/science.png') }}" alt="Science Students 1" class="w-full h-70 object-cover flex-shrink-0">
+                                <img src="{{ url_for('static', filename='images/computter.jpg') }}" alt="Science Students 2" class="w-full h-70 object-cover flex-shrink-0">
+                                <img src="{{ url_for('static', filename='images/republica.jpg') }}" alt="Science Students 3" class="w-full h-70 object-cover flex-shrink-0">
+                                <img src="{{ url_for('static', filename='images/teacherprogram.jpg') }}" alt="Science Students 4" class="w-full h-70 object-cover flex-shrink-0">
+                                <img src="{{ url_for('static', filename='images/teacherprogrampic.jpg') }}" alt="Science Students 5" class="w-full h-70 object-cover flex-shrink-0">
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4 gap-2">
+                            <button class="w-3 h-3 rounded-full bg-blue-600 hover:bg-blue-700 transition-colors slider-dot" onclick="moveSlider(0)"></button>
+                            <button class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors slider-dot" onclick="moveSlider(1)"></button>
+                            <button class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors slider-dot" onclick="moveSlider(2)"></button>
+                            <button class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors slider-dot" onclick="moveSlider(3)"></button>
+                            <button class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors slider-dot" onclick="moveSlider(4)"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjects -->
+
+<div class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-12">Core Subjects</h2>
+                <div class="grid gap-8">
+                    <!-- Subject cards would go here - abbreviated for space -->
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Physics</h3>
+                        <p class="text-black-600 mb-4">Comprehensive physics program covering mechanics, thermodynamics, waves and optics, electricity and magnetism, and modern physics including quantum mechanics and relativity. Students engage in extensive laboratory work, conducting experiments to verify theoretical concepts and develop practical skills in measurement, data analysis, and scientific methodology. The curriculum emphasizes problem-solving, mathematical modeling, and understanding of physical phenomena that form the foundation for engineering and advanced scientific studies.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Deepak Chandra Adhikari" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Deepak Chandra Adhikari</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Ramesh Ghimire" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Ramesh Ghimire</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Ram Tiwari" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Ram Tiwari</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Ms. Bikita Pradhan" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Ms. Bikita Pradhan</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Chemistry</h3>
+                        <p class="text-black-600 mb-4">In-depth study of organic, inorganic, and physical chemistry with extensive laboratory work and chemical analysis. Students learn molecular structure, chemical bonding, reaction mechanisms, and thermodynamics. The practical component includes synthesis of organic compounds, qualitative and quantitative analysis, and spectroscopic techniques. This comprehensive approach prepares students for careers in medicine, pharmacy, chemical engineering, and research, with emphasis on safety protocols and environmental awareness.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Chiranjibi Ghimire" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Chiranjibi Ghimire</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Dilip Ghimire" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Dilip Ghimire</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Saroj Yadav" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Saroj Yadav</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Ms. Emily Chen" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Pradip chaudhary</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Biology</h3>
+                        <p class="text-black-600 mb-4">Comprehensive biology program covering botany, zoology, human anatomy and physiology, genetics, ecology, and biotechnology. Students explore cellular biology, molecular genetics, evolution, and biodiversity through theoretical study and practical laboratory work. Field studies and microscopy sessions enhance understanding of living organisms and their interactions. The curriculum prepares students for medical entrance exams and careers in life sciences, with emphasis on current developments in biotechnology and environmental conservation.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Rup Bahadur Shah" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Rup Bahadur Shah</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Arbind Jha" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Arbind Jha</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Yadav Aryal" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Yadav Aryal</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Sundar Bara" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Sundar Baral</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">C. Mathematics</h3>
+                        <p class="text-black-600 mb-4">Advanced mathematics program covering calculus, algebra, trigonometry, statistics, and applied mathematics. Students develop strong analytical and problem-solving skills through study of limits, derivatives, integrals, and their applications in physics and engineering. The curriculum includes coordinate geometry, vector analysis, and probability theory. Emphasis is placed on mathematical reasoning, proof techniques, and real-world applications, preparing students for engineering entrance exams and quantitative fields in science and technology.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Santosh Ranabath" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Santosh Ranabath</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Rakesh Jha" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Rakesh Jha</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Ms. Emily Chen" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Ms. Emily Chen</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Computer Science</h3>
+                        <p class="text-black-600 mb-4">Modern computer science curriculum covering programming fundamentals in multiple languages, data structures and algorithms, database management, and software development methodologies. Students learn object-oriented programming, web development, and basic artificial intelligence concepts. Practical projects include developing applications, working with databases, and understanding computer networks. This foundation prepares students for engineering entrance exams and careers in technology, with emphasis on problem-solving and logical thinking skills.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Prabin Chhetri" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Prabin Chhetri</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Pabitra Krishna Shrestha" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Pabitra Krishna Shrestha</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Comp. English</h3>
+                        <p class="text-black-600 mb-4">Comprehensive English language and literature program focusing on advanced communication skills, critical analysis of literary works, creative writing, and academic writing. Students develop proficiency in reading comprehension, essay writing, poetry analysis, and presentation skills. The curriculum includes study of major English authors, literary movements, and contemporary works, preparing students for higher education and professional communication in scientific and technical fields.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Bishnu Prashad Poudel" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Bishnu Prashad Poudel</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Mukhtar Alam" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Mukhtar Alam</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Rudra Magar" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Rudra Magar</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Comp. Nepali</h3>
+                        <p class="text-black-600 mb-4">Advanced Nepali language and literature covering classical and modern Nepali poetry, prose, and drama. Students explore the rich literary heritage of Nepal, study major Nepali authors and their contributions, and develop skills in creative writing and literary criticism. The course emphasizes cultural understanding, linguistic competency, and appreciation of Nepali literature's role in shaping national identity and contemporary thought.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Nabin Budhathoki" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Nabin Budhathoki</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/viceprincipal.jpeg') }}" alt="Mr. Sitaram Ghimire" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Sitaram Ghimire</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Jeebnath Dhakal" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Jeebnath Dhakal</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+            <!-- Career Opportunities -->
+            <div class="bg-gradient-to-r from-blue-50 to-green-50 rounded-lg p-8">
+                <h2 class="text-2xl font-bold text-center mb-8">Career Opportunities</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <svg class="h-12 w-12 text-blue-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h3 class="font-semibold mb-2">Medical Field</h3>
+                        <p class="text-black-600">Doctor, Nurse, Pharmacist, Medical Research</p>
+                    </div>
+                    <div class="text-center">
+                        <svg class="h-12 w-12 text-green-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        <h3 class="font-semibold mb-2">Engineering</h3>
+                        <p class="text-black-600">Civil, Mechanical, Electrical, Software Engineering</p>
+                    </div>
+                    <div class="text-center">
+                        <svg class="h-12 w-12 text-purple-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <h3 class="font-semibold mb-2">Research & Academia</h3>
+                        <p class="text-black-600">Scientific Research, Teaching, Laboratory Work</p>
+                    </div>
+                </div>
+                <div class="text-center mt-8">
+                    <a href="{{ url_for('apply_now') }}" class="anchor-text bg-blue-600 hover:bg-blue-700 text-white py-3 px-8 rounded-lg transition-colors inline-block">Apply for Science Stream</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!--    Footer-->
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                © 2024 Atriya Creations Pvt. Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const sliderTrack = document.getElementById('science-slider');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        let currentIndex = 0;
+
+        function moveSlider(index) {
+          currentIndex = index;
+          sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+          updateDots();
+        }
+
+        function updateDots() {
+          sliderDots.forEach((dot, index) => {
+            if (index === currentIndex) {
+              dot.classList.add('bg-blue-600');
+              dot.classList.remove('bg-gray-300');
+            } else {
+              dot.classList.remove('bg-blue-600');
+              dot.classList.add('bg-gray-300');
+            }
+          });
+        }
+
+        function autoSlide() {
+          currentIndex = (currentIndex + 1) % 5;
+          moveSlider(currentIndex);
+        }
+
+        let intervalId = setInterval(autoSlide, 3000);
+
+        // Pause the slider when the user hovers over it
+        sliderTrack.addEventListener('mouseenter', () => {
+          clearInterval(intervalId);
+        });
+
+        // Resume the slider when the user moves the mouse away
+        sliderTrack.addEventListener('mouseleave', () => {
+          intervalId = setInterval(autoSlide, 3000);
+        });
+
+
+    </script>
+</body>
+</html>

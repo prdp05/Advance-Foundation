@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Stream - Advance Academy</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .slider-track {
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .anchor-text {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .image-container {
+           position: relative;
+        }
+
+        .image-container .hover-text {
+          position: absolute;
+          bottom: -30px;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: rgba(0, 0, 0, 0.7);
+          color: white;
+          padding: 5px 10px;
+          border-radius: 5px;
+          font-size: 14px;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+        }
+
+    .image-container:hover .hover-text {
+      opacity: 1;
+    }
+
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50">
+    <!-- Header -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-4">
+            <a href="{{ url_for('advance_academy')}}" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors anchor-text">
+                <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Advance Academy
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-r from-yellow-600 to-orange-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="w-16 h-16 bg-white/20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m8 6V8a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2z"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl lg:text-5xl font-bold mb-4">Management Stream</h1>
+            <p class="text-xl text-yellow-100 mb-6">Business Studies, Economics & Accounting</p>
+            <span class="bg-white/20 text-white border-white/30 px-3 py-1 rounded-full">+2 NEB Curriculum</span>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-black-900">About Management Stream</h2>
+                    <p class="text-lg text-black-600 mb-6 leading-relaxed">
+                        Our Management Stream program prepares students for careers in business, finance, entrepreneurship, and
+                        management. With a focus on practical business skills and theoretical knowledge, students develop the
+                        competencies needed for success in the corporate world and business leadership.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                            <div class="text-2xl font-bold text-yellow-600">92%</div>
+                            <div class="text-black-600">Pass Rate</div>
+                        </div>
+                        <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                            <div class="text-2xl font-bold text-yellow-600">150+</div>
+                            <div class="text-black-600">Students Enrolled</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                        <div class="image-slider">
+                            <div class="slider-container overflow-hidden rounded-lg shadow-lg">
+                                <div class="slider-track flex transition-transform duration-500 ease-in-out" id="science-slider">
+                                    <img src="{{ url_for('static', filename='images/science.png') }}" alt="Science Students 1" class="w-full h-70 object-cover flex-shrink-0">
+                                    <img src="{{ url_for('static', filename='images/computter.jpg') }}" alt="Science Students 2" class="w-full h-70 object-cover flex-shrink-0">
+                                    <img src="{{ url_for('static', filename='images/republica.jpg') }}" alt="Science Students 3" class="w-full h-70 object-cover flex-shrink-0">
+                                    <img src="{{ url_for('static', filename='images/teacherprogram.jpg') }}" alt="Science Students 4" class="w-full h-70 object-cover flex-shrink-0">
+                                    <img src="{{ url_for('static', filename='images/teacherprogrampic.jpg') }}" alt="Science Students 5" class="w-full h-70 object-cover flex-shrink-0">
+                                </div>
+                            </div>
+                            <div class="flex justify-center mt-4 gap-2">
+                                <button class="w-3 h-3 rounded-full bg-blue-600 hover:bg-blue-700 transition-colors slider-dot" onclick="moveSlider(0)"></button>
+                                <button class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors slider-dot" onclick="moveSlider(1)"></button>
+                                <button class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors slider-dot" onclick="moveSlider(2)"></button>
+                                <button class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors slider-dot" onclick="moveSlider(3)"></button>
+                                <button class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors slider-dot" onclick="moveSlider(4)"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- Subjects -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-12">Core Subjects</h2>
+                <div class="grid gap-8">
+                    <!-- Subject cards would go here - abbreviated for space -->
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Accountancy</h3>
+                        <p class="text-black-600 mb-4">Comprehensive accounting program covering financial accounting principles, cost accounting methods, management accounting techniques, and auditing practices. Students learn bookkeeping, financial statement preparation, ratio analysis, budgeting, and financial planning. The curriculum includes practical training in accounting software, tax preparation, and financial analysis skills essential for careers in finance, banking, and business management.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Motiram Timalsina" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Motiram Timalsina</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Drona Dangi" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Drona Dangi</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Randeep Sha" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Randeep Sha</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Economics</h3>
+                        <p class="text-black-600 mb-4">In-depth study of microeconomics and macroeconomics principles, including market analysis, economic policy evaluation, and applied economics. Students explore supply and demand dynamics, market structures, inflation, unemployment, fiscal and monetary policies, and international trade. The course emphasizes critical thinking about economic issues, data analysis, and understanding of economic indicators relevant to business decision-making.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Suman Silwal" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Suman Silwal</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Yubaraj Acharya" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Yubaraj Acharya</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">CS/HM/Bus. Studies</h3>
+                        <p class="text-black-600 mb-4">Specialized elective tracks offering Computer Science fundamentals including programming and database management, Hotel Management covering hospitality industry operations and customer service, or Business Studies focusing on entrepreneurship, marketing, and organizational behavior. Students choose based on career interests and develop specialized skills in their chosen field while maintaining a strong business foundation.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Ms. Kripa Karmacharya" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Ms. Kripa Karmacharya</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. David Wilson" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. David Wilson</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Ms. Emily Chen" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Ms. Emily Chen</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Ms. Emily Chen" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Ms. Emily Chen</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">C. Social Sd. & Life Skill Edu./Maths</h3>
+                        <p class="text-black-600 mb-4">A multidisciplinary subject combining practical life skills, social studies concepts, and mathematical reasoning to help students think critically about their communities while building quantitative literacy. Through real-world projects, collaborative learning, and problem-solving activities, learners develop civic awareness, financial literacy, data interpretation, and everyday math applications that empower informed decisions and responsible citizenship.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Nabin Budhathoki" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Nabin Budhathoki</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Sitaram Ghimire" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Sitaram Ghimire</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Jeebnath Dhakal" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Jeebnath Dhakal</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Comp. English</h3>
+                        <p class="text-black-600 mb-4">Comprehensive English language and literature program focusing on advanced communication skills, critical analysis of literary works, creative writing, and academic writing. Students develop proficiency in reading comprehension, essay writing, poetry analysis, and presentation skills. The curriculum includes study of major English authors, literary movements, and contemporary works, preparing students for higher education and professional communication in scientific and technical fields.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Bishnu Prashad Poudel" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Bishnu Prashad Poudel</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Mukhtar Alam" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Mukhtar Alam</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Rudra Magar" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Rudra Magar</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6">
+                        <h3 class="text-xl text-blue-600 font-bold mb-4">Comp. Nepali</h3>
+                        <p class="text-black-600 mb-4">Advanced Nepali language and literature covering classical and modern Nepali poetry, prose, and drama. Students explore the rich literary heritage of Nepal, study major Nepali authors and their contributions, and develop skills in creative writing and literary criticism. The course emphasizes cultural understanding, linguistic competency, and appreciation of Nepali literature's role in shaping national identity and contemporary thought.</p>
+                        <h4 class="font-semibold mb-4 text-black-800">Subject Teachers:</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Nabin Budhathoki" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Nabin Budhathoki</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Sitaram Ghimire" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Sitaram Ghimire</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                            <div class="text-center image-container">
+                                <img src="{{ url_for('static', filename='images/principal.jpg') }}" alt="Mr. Jeebnath Dhakal" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover">
+                                <p class="font-medium text-sm text-black-800">Mr. Jeebnath Dhakal</p>
+                                <div class="hover-text">Mr. Ramesh Ghimire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+            <!-- Career Opportunities -->
+            <div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-8">
+                <h2 class="text-2xl font-bold text-center mb-8">Career Opportunities</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <svg class="h-12 w-12 text-yellow-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                        <h3 class="font-semibold mb-2">Business & Finance</h3>
+                        <p class="text-black-600">Banking, Investment, Financial Analysis, Accounting</p>
+                    </div>
+                    <div class="text-center">
+                        <svg class="h-12 w-12 text-orange-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <h3 class="font-semibold mb-2">Management</h3>
+                        <p class="text-black-600">Business Management, HR, Operations, Marketing</p>
+                    </div>
+                    <div class="text-center">
+                        <svg class="h-12 w-12 text-red-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m8 6V8a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2z"></path>
+                        </svg>
+                        <h3 class="font-semibold mb-2">Entrepreneurship</h3>
+                        <p class="text-black-600">Start-ups, Business Development, Consulting</p>
+                    </div>
+                </div>
+                <div class="text-center mt-8">
+                    <a href="{{ url_for('apply_now') }}" class="anchor-text bg-yellow-600 hover:bg-yellow-700 text-white py-3 px-8 rounded-lg transition-colors inline-block">Apply for Management Stream</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--    Footer-->
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                © 2024 Atriya Creations Pvt. Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const sliderTrack = document.getElementById('science-slider');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        let currentIndex = 0;
+
+        function moveSlider(index) {
+          currentIndex = index;
+          sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+          updateDots();
+        }
+
+        function updateDots() {
+          sliderDots.forEach((dot, index) => {
+            if (index === currentIndex) {
+              dot.classList.add('bg-blue-600');
+              dot.classList.remove('bg-gray-300');
+            } else {
+              dot.classList.remove('bg-blue-600');
+              dot.classList.add('bg-gray-300');
+            }
+          });
+        }
+
+        function autoSlide() {
+          currentIndex = (currentIndex + 1) % 5;
+          moveSlider(currentIndex);
+        }
+
+        let intervalId = setInterval(autoSlide, 3000);
+
+        // Pause the slider when the user hovers over it
+        sliderTrack.addEventListener('mouseenter', () => {
+          clearInterval(intervalId);
+        });
+
+        // Resume the slider when the user moves the mouse away
+        sliderTrack.addEventListener('mouseleave', () => {
+          intervalId = setInterval(autoSlide, 3000);
+        });
+    </script>
+</body>
+</html>

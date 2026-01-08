@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply - Advance Foundation</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex">
+    <!-- Left side - Campus image with overlay -->
+    <div class="hidden lg:flex lg:w-1/2 relative bg-cover bg-center" style="background-image: url('/college-campus-with-green-spaces.png')">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative z-10 flex flex-col justify-center items-start p-12 text-white">
+            <div class="flex items-center gap-4 mb-8">
+                <img src="/logo.png" alt="Advance Foundation Logo" class="w-20 h-20 object-contain">
+                <div>
+                    <h1 class="text-2xl font-bold">ADVANCE FOUNDATION</h1>
+                    <p class="text-lg opacity-90">Educational Excellence</p>
+                </div>
+            </div>
+
+            <h2 class="text-4xl font-bold mb-4">Let's Connect</h2>
+            <p class="text-lg mb-6 max-w-md">
+                Fill out the form to connect with us and learn more about Advance Foundation.
+            </p>
+            <p class="text-sm opacity-80 max-w-md">
+                Once you share your information with us it will be stored securely, and will never be shared or sold.
+            </p>
+        </div>
+    </div>
+
+    <!-- Right side - Application form -->
+    <div class="w-full lg:w-1/2 bg-gradient-to-br from-purple-800 to-purple-900 p-8 flex items-center justify-center">
+        <div class="w-full max-w-md space-y-6">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-white mb-2">Fill the form to apply</h2>
+            </div>
+
+            <form class="space-y-4" onsubmit="handleSubmit(event)">
+                <!-- Name fields -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label for="firstName" class="text-white text-sm">* First Name</label>
+                        <input id="firstName" type="text" class="w-full bg-white/10 border border-white/20 text-white placeholder:text-white/60 p-2 rounded" required>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="lastName" class="text-white text-sm">* Last Name</label>
+                        <input id="lastName" type="text" class="w-full bg-white/10 border border-white/20 text-white placeholder:text-white/60 p-2 rounded" required>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="space-y-2">
+                    <label for="email" class="text-white text-sm">* Personal Email</label>
+                    <input id="email" type="email" class="w-full bg-white/10 border border-white/20 text-white placeholder:text-white/60 p-2 rounded" required>
+                </div>
+
+                <!-- Phone section -->
+                <div class="space-y-4">
+                    <label class="text-white text-lg">Phone</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label for="countryCode" class="text-white text-sm">* Country Code</label>
+                            <select id="countryCode" class="w-full bg-white/10 border border-white/20 text-white p-2 rounded">
+                                <option value="np" selected>Nepal NP (+977)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="cellPhone" class="text-white text-sm">* Cell Phone</label>
+                            <input id="cellPhone" type="tel" class="w-full bg-white/10 border border-white/20 text-white placeholder:text-white/60 p-2 rounded" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Start Date -->
+                <div class="space-y-2">
+                    <label for="collegeStartDate" class="text-white text-sm">* College Start Date</label>
+                    <select id="collegeStartDate" class="w-full bg-white/10 border border-white/20 text-white p-2 rounded" required>
+                        <option value="">Select academic year</option>
+                        <option class="text-black" value="2081">2081 (2025)</option>
+                        <option class="text-black" value="2082">2082 (2026)</option>
+                        <option class="text-black" value="2083">2083 (2027)</option>
+                        <option class="text-black" value="2084">2084 (2028)</option>
+                        <option class="text-black" value="2085">2085 (2029)</option>
+                    </select>
+                    <p class="text-xs text-white/70">Hint: Fall 2025 is popular with high school seniors.</p>
+                </div>
+
+                <!-- Student Type -->
+                <div class="space-y-2">
+                    <label for="studentType" class="text-white text-sm">* Student Type</label>
+                    <select id="studentType" class="w-full bg-white/10 border border-white/20 text-white p-2 rounded" required>
+                        <option class="text-black" value="">Select student type</option>
+                        <option class="text-black" value="freshman">Freshman</option>
+                        <option class="text-black" value="transfer">Transfer</option>
+                    </select>
+                    <p class="text-xs text-white/70">Hint: If you are still in high school or recently graduated, you'll be a Freshman.</p>
+                </div>
+
+                <!-- Interested Institute -->
+                <div class="space-y-2">
+                    <label for="interestedInstitute" class="text-white text-sm">* Interested Institute</label>
+                    <select id="interestedInstitute" class="w-full bg-white/10 border border-white/20 text-white p-2 rounded" onchange="handleInstituteChange()" required>
+                        <option class="text-black" value="">Select institute</option>
+                        <option class="text-black" value="Danphe English School">Danphe English School</option>
+                        <option class="text-black" value="Advance Academy">Advance Academy</option>
+                        <option class="text-black" value="Republica College">Republica College</option>
+                    </select>
+                </div>
+
+                <!-- Conditional Major/Subject dropdown -->
+                <div id="majorSection" class="space-y-2 hidden">
+                    <label for="major" class="text-white text-sm" id="majorLabel">Intended Major/Subject of Interest</label>
+                    <select id="major" class="w-full bg-white/10 border border-white/20 text-white p-2 rounded">
+                        <option value="">Select major</option>
+                    </select>
+                </div>
+
+                <!-- Home Address -->
+                <div class="space-y-4">
+                    <label class="text-white text-lg">Home Address</label>
+
+                    <div class="space-y-2">
+                        <label for="country" class="text-white text-sm">Country</label>
+                        <select id="country" class="w-full bg-white/10 border border-white/20 text-white p-2 rounded">
+                            <option class="text-black" value="">Select country</option>
+                            <option class="text-black" value="nepal">Nepal</option>
+                            <option class="text-black" value="india">India</option>
+                            <option class="text-black" value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="address" class="text-white text-sm">* Address Line 1</label>
+                        <input id="address" type="text" class="w-full bg-white/10 border border-white/20 text-white placeholder:text-white/60 p-2 rounded" required>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="city" class="text-white text-sm">* City</label>
+                        <input id="city" type="text" class="w-full bg-white/10 border border-white/20 text-white placeholder:text-white/60 p-2 rounded" required>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-white text-purple-900 hover:bg-white/90 font-semibold py-3 rounded-full mt-8 transition-colors">
+                    APPLY NOW
+                </button>
+
+                <p class="text-xs text-white/70 text-center mt-4">
+                    This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+                </p>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        function handleInstituteChange() {
+            const institute = document.getElementById('interestedInstitute').value;
+            const majorSection = document.getElementById('majorSection');
+            const majorSelect = document.getElementById('major');
+            const majorLabel = document.getElementById('majorLabel');
+
+            if (institute === 'Danphe English School') {
+                majorSection.classList.add('hidden');
+            } else if (institute === 'Advance Academy') {
+                majorSection.classList.remove('hidden');
+                majorLabel.textContent = 'Intended Major/Subject of Interest';
+                majorSelect.innerHTML = `
+                    <option value="">Select major</option>
+                    <option value="science">Science</option>
+                    <option value="management">Management</option>
+                    <option value="humanities">Humanities</option>
+                `;
+            } else if (institute === 'Republica College') {
+                majorSection.classList.remove('hidden');
+                majorLabel.textContent = 'Program';
+                majorSelect.innerHTML = `
+                    <option value="">Select program</option>
+                    <option value="bbs">BBS</option>
+                `;
+            } else {
+                majorSection.classList.add('hidden');
+            }
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Application submitted successfully! We will contact you soon.');
+        }
+    </script>
+</body>
+</html>
